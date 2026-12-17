@@ -13,7 +13,8 @@ import { join } from 'node:path';
 
 const API = process.env.AMO_URL ?? 'https://addons.mozilla.org/api/v5/addons/';
 const POLL_MS = Number(process.env.AMO_POLL_MS ?? 5_000);
-const { AMO_KEY, AMO_SECRET } = process.env;
+const AMO_KEY = process.env.AMO_KEY?.trim();
+const AMO_SECRET = process.env.AMO_SECRET?.trim();
 const channel = process.argv[2];
 
 const LISTING = {
@@ -34,6 +35,11 @@ Not affiliated with YouTube or Google.`,
 
 if (!['unlisted', 'listed'].includes(channel)) fail('Say which channel: unlisted or listed');
 if (!AMO_KEY || !AMO_SECRET) fail('AMO_KEY and AMO_SECRET are not set');
+// Describe a wrong value without printing it.
+if (!/^user:\d+:\d+$/.test(AMO_KEY)) {
+  const swapped = /^user:\d+:\d+$/.test(AMO_SECRET);
+  fail(swapped ? 'AMO_KEY and AMO_SECRET are swapped' : 'AMO_KEY does not look like user:12345:67');
+}
 
 function fail(message) {
   console.error(message);
