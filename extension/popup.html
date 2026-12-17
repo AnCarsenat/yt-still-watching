@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Still Watching</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <label class="master">
+      <span>Still Watching</span>
+      <input type="checkbox" role="switch" id="enabled" checked />
+    </label>
+
+    <section id="status" aria-live="polite">
+      <strong id="headline">&nbsp;</strong>
+      <span id="detail">&nbsp;</span>
+    </section>
+
+    <fieldset id="limit">
+      <legend>Stop playback if I'm away for</legend>
+      <div class="choices">
+        <label><input type="radio" name="limit" value="0" checked /><span>Never</span></label>
+        <label><input type="radio" name="limit" value="1" /><span>1 h</span></label>
+        <label><input type="radio" name="limit" value="2" /><span>2 h</span></label>
+        <label><input type="radio" name="limit" value="4" /><span>4 h</span></label>
+        <label><input type="radio" name="limit" value="8" /><span>8 h</span></label>
+      </div>
+    </fieldset>
+
+    <p id="answered" hidden></p>
+  </body>
+</html>

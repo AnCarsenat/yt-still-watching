@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f4f6fb, #10162a);
+  --ink: light-dark(#17203a, #e9ecf6);
+  --quiet: light-dark(#566080, #9aa5c7);
+  --well: light-dark(#e2e7f3, #1c2542);
+  --lamp: #ffc845;
+  --lamp-ink: #2a1f00;
+  --focus: light-dark(#2f55d4, #9db4ff);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 308px;
+  margin: 0;
+  padding: 16px;
+  background: var(--ground);
+  color: var(--ink);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+.master {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.master input {
+  appearance: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border-radius: 12px;
+  background: var(--quiet);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.master input::after {
+  content: '';
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ground);
+  transition: transform 0.15s;
+}
+
+.master input:checked { background: var(--ink); }
+.master input:checked::after { transform: translateX(18px); }
+
+/* The panel is a lamp: lit only while a tab is really being kept awake. */
+#status {
+  display: grid;
+  gap: 2px;
+  min-height: 84px;
+  align-content: center;
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--well);
+  transition: background 0.2s, color 0.2s;
+}
+
+#status.lit { background: var(--lamp); color: var(--lamp-ink); }
+#headline { font-size: 17px; line-height: 1.25; }
+#detail { color: var(--quiet); }
+#status.lit #detail { color: inherit; }
+
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+fieldset:disabled { opacity: 0.5; }
+legend { padding: 0; margin-bottom: 8px; }
+
+.choices {
+  display: flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--well);
+}
+
+.choices label { position: relative; flex: 1 1 auto; }
+.choices input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choices span { display: block; padding: 6px 4px; border-radius: 6px; text-align: center; }
+.choices input:checked + span { background: var(--ink); color: var(--ground); font-weight: 600; }
+
+.master input:focus-visible,
+.choices input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+#answered { margin: 14px 0 0; color: var(--quiet); font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
